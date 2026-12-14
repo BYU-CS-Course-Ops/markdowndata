@@ -1,11 +1,11 @@
 ---
-name: define-config
-description: How to create a new .md config file using markdowndata
+type: skill
+description: Load when creating a new .md config file that will be parsed by markdowndata.
 ---
 
 # Define a markdowndata Config File
 
-Use this workflow when creating a new `.md` file that will be parsed by `markdowndata`.
+Use this guide when creating a new `.md` file that will be parsed by `markdowndata`.
 
 ## When to use markdowndata instead of YAML/JSON
 
@@ -36,7 +36,7 @@ Pick the value type that best fits the data:
 | Simple list of items                | MD list                 |
 | Any text, prose, or mixed content   | MD text                 |
 
-See `reference/syntax` for full examples of each type.
+List `.agents/reference`, then load `.agents/reference/syntax.md` with `myteam load` for full examples of each type.
 
 ## Step 3: Write the content under each header
 

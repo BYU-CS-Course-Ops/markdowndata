@@ -1,7 +1,24 @@
 import re
 import yaml
+from markdown_it import MarkdownIt
 
 from .utils import convert_value, get_md_soup, is_single_tag_block, is_structural_line
+
+
+def _find_yaml_block(text: str) -> re.Match[str] | None:
+    """Find the first ===-delimited YAML block outside Markdown code fences."""
+    lines = text.splitlines(keepends=True)
+    fences = [token.map for token in MarkdownIt().parse(text) if token.type == 'fence']
+    previous_end = 0
+
+    # Also search the text after the final fence (or all text if there are none).
+    for start, end in fences + [(len(lines), len(lines))]:
+        match = re.search(r'===\s*\n(.*?)\n===', ''.join(lines[previous_end:start]), re.DOTALL)
+        if match:
+            return match
+        previous_end = end
+
+    return None
 
 
 def detect_value_type(text: str) -> str | None:
@@ -14,7 +31,7 @@ def detect_value_type(text: str) -> str | None:
         return None
 
     # YAML detection (delimited by ===)
-    if re.search(r'===\s*\n(.*?)\n===', text, re.DOTALL):
+    if _find_yaml_block(text):
         return 'yaml_dict'
 
     # Convert markdown to HTML
@@ -36,7 +53,7 @@ def yaml_parser(text: str) -> dict:
     """
     Parse YAML from a string (surrounded by ===)
     """
-    match = re.search(r'===\s*\n(.*?)\n===', text, re.DOTALL)
+    match = _find_yaml_block(text)
     return yaml.safe_load(match.group(1))
 
 

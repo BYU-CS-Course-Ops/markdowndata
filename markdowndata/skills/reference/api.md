@@ -1,6 +1,6 @@
 ---
-name: markdowndata-api
-description: Python API reference for markdowndata — loads() and load() functions
+type: skill
+description: Load when calling markdowndata loads() or load(), accessing parsed data, or handling parse errors.
 ---
 
 # markdowndata Python API

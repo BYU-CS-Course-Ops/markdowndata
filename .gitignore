@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Agent scratch space
+/.agents/scratch/
+
 # Secrets
 *.env
 

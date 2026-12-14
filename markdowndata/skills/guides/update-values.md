@@ -1,11 +1,11 @@
 ---
-name: update-values
-description: How to add or edit values in an existing markdowndata config file
+type: skill
+description: Load when adding or editing values in an existing markdowndata .md config file.
 ---
 
 # Update Values in a markdowndata Config File
 
-Use this workflow when modifying an existing `.md` config file.
+Use this guide when modifying an existing `.md` config file.
 
 ## Before you start
 

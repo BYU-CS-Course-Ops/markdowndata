@@ -1,6 +1,6 @@
 ---
-name: markdowndata-syntax
-description: Complete syntax reference for all markdowndata value types
+type: skill
+description: Load when choosing or checking markdowndata value types, header nesting, headless content, or type conversion.
 ---
 
 # markdowndata Syntax Reference
@@ -255,7 +255,7 @@ Output: `{"settings": {"content": {"debug": False}, "timeout": 30}}`
 
 Headers inside fenced code blocks are **not** parsed as section headers:
 
-```markdown
+````markdown
 # example
 
 ```markdown
@@ -264,7 +264,7 @@ Headers inside fenced code blocks are **not** parsed as section headers:
 
 Content here belongs to "example".
 
-```
+````
 
 The `# this header is ignored` line is treated as literal text, not a new key.
 
