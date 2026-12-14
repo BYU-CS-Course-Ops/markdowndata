@@ -13,6 +13,14 @@ To install MarkdownData, use pip:
 pip install markdowndata
 ```
 
+## Skills directory
+
+Print the absolute path to the skills directory bundled with the installed package:
+
+```bash
+markdowndata skilldir
+```
+
 ## Structure
 
 Each header represents a new key-value pair. Header 1 (`#`) defines the highest-level keys, and each
